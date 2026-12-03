@@ -32,7 +32,7 @@ input,select{width:100%;border:1px solid #ddd8e8;border-radius:12px;padding:12px
 <aside class="panel">
 <h2>اصنع حكاية</h2>
 <label for="child">اسم الطفل</label><input id="child" maxlength="24" placeholder="مثال: نور" autocomplete="off">
-<label for="hero">بطل القصة</label><select id="hero"><option>أرنب صغير</option><option>قطة فضولية</option><option>دب لطيف</option><option>رائدة فضاء صغيرة</option><option>طفل شجاع</option></select><label for="age">العمر</label><select id="age"><option value="3-5">٣–٥ سنوات</option><option value="6-8" selected>٦–٨ سنوات</option><option value="9-12">٩–١٢ سنة</option></select>
+<label for="hero">بطل القصة</label><select id="hero"><option>أرنب صغير</option><option>قطة فضولية</option><option>دب لطيف</option><option>رائدة فضاء صغيرة</option><option>طفل شجاع</option></select>
 <label>موضوع القصة</label><div class="topics" id="topics"><button class="topic active" data-topic="الصداقة">الصداقة</button><button class="topic" data-topic="الشجاعة">الشجاعة</button><button class="topic" data-topic="المشاركة">المشاركة</button><button class="topic" data-topic="الخيال">الخيال</button><button class="topic" data-topic="اللطف">اللطف</button></div>
 <button class="primary" id="make">✨ اختر قصة جديدة</button>
 <p class="helper">اختر من أكثر من ألف قصة جاهزة مع رسومات مبهجة. كل شيء يعمل على جهازك بلا تسجيل أو مفتاح API.</p>
@@ -49,7 +49,7 @@ input,select{width:100%;border:1px solid #ddd8e8;border-radius:12px;padding:12px
 </section>
 <section id="parentView" class="parent" hidden>
 <h2>إعدادات الأهل</h2>
-<p>لا يحتاج التطبيق إلى حساب أو يرسل اسم الطفل إلى خادم. الاسم والمفضلات والإعدادات محفوظة في مساحة التخزين المحلية للمتصفح.</p>
+<p>لا يحتاج التطبيق إلى حساب ولا يرسل أي بيانات إلى الإنترنت. الاسم والمفضلات محفوظة على هذا الجهاز فقط.</p>
 <div class="parent-actions"><button class="secondary" id="exportFav">نسخ قائمة المفضلة</button><button class="secondary danger" id="clearData">مسح البيانات المحفوظة</button></div>
 <p class="helper">القصص المضمنة خيالية ومناسبة للصغار. راجع المحتوى والإعدادات مع طفلك، واستخدم جهازًا يدعم صوتًا عربيًا لتفعيل القراءة.</p>
 </section>
