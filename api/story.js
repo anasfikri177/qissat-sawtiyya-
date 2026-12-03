@@ -76,6 +76,9 @@ module.exports = async function handler(req, res) {
       }
     })
   });
+  } catch (error) {
+    return res.status(502).json({ error: "تعذر الاتصال بخدمة توليد القصة." });
+  }
 
   if (!textResponse.ok) {
     return res.status(502).json({ error: "تعذر توليد القصة من خدمة الذكاء الاصطناعي." });
