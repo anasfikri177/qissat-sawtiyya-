@@ -24,7 +24,15 @@ module.exports = async function handler(req, res) {
   if (!process.env.OPENAI_API_KEY) {
     return res.status(503).json({ error: "خدمة القصص غير مفعّلة بعد. أضف مفتاح OpenAI في إعدادات الاستضافة." });
   }
-  const origin = req.headers.origin;\n  const host = req.headers.host;\n  if (origin && host && new URL(origin).host !== host) {\n    return res.status(403).json({ error: "الطلب غير مسموح من هذا الموقع." });\n  }\n  if (!String(req.headers["content-type"] || "").includes("application/json")) {\n    return res.status(415).json({ error: "نوع الطلب غير مدعوم." });\n  }\n  if (!allowed(req)) {
+  const origin = req.headers.origin;
+  const host = req.headers.host;
+  if (origin && host && new URL(origin).host !== host) {
+    return res.status(403).json({ error: "الطلب غير مسموح من هذا الموقع." });
+  }
+  if (!String(req.headers["content-type"] || "").includes("application/json")) {
+    return res.status(415).json({ error: "نوع الطلب غير مدعوم." });
+  }
+  if (!allowed(req)) {
     return res.status(429).json({ error: "وصلت إلى حد الطلبات المؤقت. حاول بعد قليل." });
   }
 
@@ -36,7 +44,9 @@ module.exports = async function handler(req, res) {
   const theme = themes.includes(body.theme) ? body.theme : themes[0];
   const age = ages.includes(body.age) ? body.age : "6-8";
 
-  let textResponse;\n  try {\n    textResponse = await fetch("https://api.openai.com/v1/responses", {
+  let textResponse;
+  try {
+    textResponse = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: { "Authorization": "Bearer " + process.env.OPENAI_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({
