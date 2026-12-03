@@ -16,7 +16,7 @@ main{max-width:1120px;margin:0 auto 60px;padding:0 20px}.layout{display:grid;gri
 input,select{width:100%;border:1px solid #ddd8e8;border-radius:12px;padding:12px;background:white;color:var(--ink)}.topics{display:flex;flex-wrap:wrap;gap:7px}.topic{border:1px solid var(--line);border-radius:18px;padding:8px 11px;background:#fff;color:var(--ink)}.topic.active{background:var(--purple2);color:var(--purple);border-color:#b7a9ef}
 .primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:14px;background:var(--purple);color:#fff;font-weight:800;box-shadow:0 7px 18px #7054d833}.secondary{border:0;border-radius:12px;padding:10px 13px;background:var(--purple2);color:var(--purple);font-weight:700}.danger{background:#fff0f2;color:#b5415b}
 .helper{font-size:12px;color:var(--muted);line-height:1.8;margin:13px 0 0}
-.book{min-height:550px;overflow:hidden;display:flex;flex-direction:column}.cover{background:linear-gradient(120deg,#ffdce7,#e5ddff);padding:30px 36px;min-height:155px;position:relative}.cover:after{content:"✦";position:absolute;left:30px;top:8px;font-size:65px;color:#fff9}.eyebrow{font-size:13px;font-weight:bold;color:#6047c0}.cover h1{font-size:28px;margin:10px 0 4px}.cover p{color:#645b7c;margin:0}.story{padding:26px 36px;font-size:19px;line-height:2.1;white-space:pre-line;flex:1}.controls{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.status{margin-right:auto;color:var(--muted);font-size:13px}.speed{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.speed select{width:auto;padding:7px}
+.book{min-height:550px;overflow:hidden;display:flex;flex-direction:column}.cover{background:linear-gradient(120deg,#ffdce7,#e5ddff);padding:30px 36px;min-height:155px;position:relative}.cover:after{content:"✦";position:absolute;left:30px;top:8px;font-size:65px;color:#fff9}.eyebrow{font-size:13px;font-weight:bold;color:#6047c0}.cover h1{font-size:28px;margin:10px 0 4px}.cover p{color:#645b7c;margin:0}.illustration{padding:18px 28px 0;text-align:center}.illustration img{width:min(100%,580px);max-height:340px;object-fit:contain;border-radius:18px;background:#f8f5ff}.illustration p{font-size:14px;color:var(--muted);margin:8px 0}.story{padding:26px 36px;font-size:19px;line-height:2.1;white-space:pre-line;flex:1}.controls{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.status{margin-right:auto;color:var(--muted);font-size:13px}.speed{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.speed select{width:auto;padding:7px}
 .shelf{grid-column:1/-1}.shelf h2{font-size:19px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.card{width:100%;background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;text-align:right;color:var(--ink)}.card:hover,.card.selected{border-color:var(--purple);box-shadow:0 5px 18px #7054d81a}.card b{display:block;margin:6px 0}.card small{color:var(--muted)}
 .library,.parent{padding:24px}.library-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.library-head h2{margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap}.empty{padding:35px;text-align:center;color:var(--muted);background:#faf9ff;border-radius:16px;line-height:1.8}.parent p{line-height:1.9;color:var(--muted)}.parent-actions{display:flex;gap:10px;flex-wrap:wrap}
 [hidden]{display:none!important}
@@ -32,17 +32,17 @@ input,select{width:100%;border:1px solid #ddd8e8;border-radius:12px;padding:12px
 <aside class="panel">
 <h2>اصنع حكاية</h2>
 <label for="child">اسم الطفل</label><input id="child" maxlength="24" placeholder="مثال: نور" autocomplete="off">
-<label for="hero">بطل القصة</label><select id="hero"><option>أرنب صغير</option><option>قطة فضولية</option><option>دب لطيف</option><option>رائدة فضاء صغيرة</option><option>طفل شجاع</option></select>
+<label for="hero">بطل القصة</label><select id="hero"><option>أرنب صغير</option><option>قطة فضولية</option><option>دب لطيف</option><option>رائدة فضاء صغيرة</option><option>طفل شجاع</option></select><label for="age">العمر</label><select id="age"><option value="3-5">٣–٥ سنوات</option><option value="6-8" selected>٦–٨ سنوات</option><option value="9-12">٩–١٢ سنة</option></select>
 <label>موضوع القصة</label><div class="topics" id="topics"><button class="topic active" data-topic="الصداقة">الصداقة</button><button class="topic" data-topic="الشجاعة">الشجاعة</button><button class="topic" data-topic="المشاركة">المشاركة</button><button class="topic" data-topic="الخيال">الخيال</button><button class="topic" data-topic="اللطف">اللطف</button></div>
-<button class="primary" id="make">✨ اصنع لي قصة</button>
-<p class="helper">اختياراتك ومفضلاتك تُحفظ على هذا الجهاز فقط. القراءة الصوتية تعتمد على الأصوات العربية المتاحة في جهازك.</p>
+<button class="primary" id="make">✨ ولّد قصة مصوّرة بالذكاء الاصطناعي</button>
+<p class="helper">يكتب الذكاء الاصطناعي قصة جديدة ويرسمها. اسم الطفل لا يُرسل للخادم؛ القصص المحفوظة تبقى على هذا الجهاز.</p>
 </aside>
 <section class="book" aria-live="polite">
 <div class="cover"><div class="eyebrow" id="storyTag">حكاية عن الصداقة</div><h1 id="title">الأرنب والقمر الصغير</h1><p id="subtitle">حكاية قصيرة قبل النوم</p></div>
-<div class="story" id="story"></div>
+<div class="illustration" id="illustrationBox" hidden><img id="illustration" alt="رسم توضيحي للقصة"><p id="lesson"></p></div><div class="story" id="story"></div>
 <div class="controls"><button class="secondary" id="play">▶ اقرأ لي</button><button class="secondary" id="pause">⏸ إيقاف مؤقت</button><button class="secondary danger" id="stop">■ أوقف</button><button class="secondary" id="favorite" aria-pressed="false">♡ أضف للمفضلة</button><label class="speed" for="rate">السرعة <select id="rate"><option value="0.75">هادئة</option><option value="0.9" selected>عادية</option><option value="1.1">أسرع</option></select></label><span class="status" id="status" role="status">جاهز للاستماع</span></div>
 </section>
-<section class="shelf"><h2>اختر حكاية جاهزة</h2><div class="cards" id="cards"></div></section>
+<section class="shelf"><h2>قصص جاهزة</h2><div class="cards" id="cards"></div></section><section class="shelf"><h2>قصصي المصوّرة <small id="aiCount">0</small></h2><div class="cards" id="aiCards"></div></section>
 </section>
 <section id="libraryView" class="library" hidden>
 <div class="library-head"><h2>مكتبتي</h2><div class="filters"><button class="secondary" id="allStories">كل القصص</button><button class="secondary" id="favStories">المفضلة ♡</button></div></div><div id="libraryCards" class="cards"></div>
@@ -101,4 +101,19 @@ $("exportFav").addEventListener("click",async()=>{const names=STORIES.filter(s=>
 renderStory(current);
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
-</body></html>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const dbName="hikayati-ai-library";
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(dbName,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("stories"))r.result.createObjectStore("stories",{keyPath:"id"})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function putStory(s){return openDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction("stories","readwrite");tx.objectStore("stories").put(s);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)}))}
+function getStories(){return openDB().then(db=>new Promise((resolve,reject)=>{const r=db.transaction("stories","readonly").objectStore("stories").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)}))}
+const baseRender=renderStory;
+renderStory=function(s){baseRender(s);$("lesson").textContent=s.lesson?"نتعلم: "+s.lesson:"";if(typeof s.image==="string"&&s.image.startsWith("data:image/webp;base64,")){$("illustration").src=s.image;$("illustrationBox").hidden=false}else{$("illustration").removeAttribute("src");$("illustrationBox").hidden=true}};
+function addCard(s){const b=document.createElement("button");b.className="card";b.dataset.story=s.id;const t=document.createElement("b");t.textContent=s.title;const m=document.createElement("small");m.textContent=s.theme+" · "+new Date(s.createdAt).toLocaleDateString("ar");b.append("📖 ",t,m);b.addEventListener("click",()=>renderStory(s));$("aiCards").prepend(b)}
+async function createAIStory(){const button=$("make");button.disabled=true;button.textContent="⏳ نكتب القصة ونرسمها…";setStatus("قد يستغرق إنشاء القصة والصورة قليلًا");try{const response=await fetch("/api/story",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({hero:$("hero").value,theme:activeTopic,age:$("age").value})});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error||"تعذر إنشاء القصة");if(typeof data.title!=="string"||typeof data.body!=="string")throw Error("وصلت نتيجة غير مكتملة");const s={id:"ai-"+Date.now()+"-"+Math.random().toString(36).slice(2),title:data.title.replace(/[<>]/g,"").slice(0,80),theme:activeTopic,body:data.body,lesson:data.lesson||"",image:data.image||"",emoji:"✨",generated:true,createdAt:Date.now()};STORIES.push(s);addCard(s);$("aiCount").textContent=String(Number($("aiCount").textContent||0)+1);renderStory(s);try{await putStory(s);setStatus(data.image?"القصة المصوّرة حُفظت في مكتبتي":"القصة جاهزة، لكن لم تتوفر لها صورة")}catch(e){setStatus("القصة جاهزة لكن تعذر حفظها؛ قد تكون مساحة الجهاز ممتلئة")}}catch(e){setStatus(e.message||"تعذر الاتصال بخدمة توليد القصص")}finally{button.disabled=false;button.textContent="✨ ولّد قصة مصوّرة بالذكاء الاصطناعي"}}
+$("make").addEventListener("click",createAIStory);
+$("clearData").addEventListener("click",()=>{openDB().then(db=>new Promise(resolve=>{const tx=db.transaction("stories","readwrite");tx.objectStore("stories").clear();tx.oncomplete=resolve;tx.onerror=resolve})).then(()=>{$("aiCards").replaceChildren();$("aiCount").textContent="0";for(let i=STORIES.length-1;i>=0;i--)if(STORIES[i].generated)STORIES.splice(i,1)})});
+getStories().then(list=>{list.sort((a,b)=>b.createdAt-a.createdAt).forEach(s=>{if(!STORIES.some(x=>x.id===s.id)){STORIES.push(s);addCard(s)}});$("aiCount").textContent=String(list.length)}).catch(()=>{});
+})();
+</script></body></html>
