@@ -1,73 +1,104 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff8ef">
-<title>حكاياتي | قصص تُقرأ بصوت</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf7ff"><meta name="description" content="قصص عربية لطيفة للأطفال، مع تخصيص البطل والاسم وقراءة صوتية.">
+<link rel="manifest" href="manifest.json">
+<title>حكاياتي — قصص تُقرأ بصوت</title>
 <style>
-:root{--ink:#29324b;--muted:#6e7890;--violet:#7459df;--pink:#ff8eaa;--paper:#fffdf9;--line:#eee8df}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8ef,#f4f0ff 70%,#edf9ff);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-header{max-width:1080px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:24px;font-weight:900;color:var(--violet)}.brand span{margin-left:8px}
-main{max-width:1080px;margin:12px auto 60px;padding:0 20px;display:grid;grid-template-columns:330px 1fr;gap:22px}
-.panel,.book{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 45px #42378112}
-.panel{padding:23px;height:max-content}.panel h2{margin:0 0 18px;font-size:20px}
-label{display:block;font-weight:700;font-size:14px;margin:16px 0 7px}
-input,select{width:100%;border:1px solid #ddd7e8;border-radius:12px;padding:12px 13px;font:inherit;color:var(--ink);background:white}
-.topics{display:flex;flex-wrap:wrap;gap:8px}.topic{border:1px solid #e5def3;border-radius:18px;background:#fbf9ff;color:var(--ink);padding:8px 12px;cursor:pointer;font:inherit}.topic.active{background:#eee9ff;border-color:var(--violet);color:#5138bd}
-button{font:inherit;cursor:pointer;border:0}.primary{width:100%;margin-top:20px;padding:13px;border-radius:14px;background:var(--violet);color:white;font-weight:800;box-shadow:0 7px 15px #7459df35}.primary:hover{filter:brightness(1.05)}
-.book{min-height:550px;overflow:hidden;display:flex;flex-direction:column}.cover{background:linear-gradient(120deg,#ffd8e4,#e9ddff);padding:34px 38px;min-height:180px;position:relative}.cover:after{content:"✦";position:absolute;left:38px;top:20px;font-size:65px;color:#fff9}.eyebrow{color:#6047c0;font-weight:bold;font-size:13px}.cover h1{font-size:30px;margin:12px 0 4px}.cover p{color:#645b7c;margin:0}
-.story{padding:27px 38px;font-size:19px;line-height:2.05;flex:1;white-space:pre-line}.story .word{border-radius:4px}.story .word.current{background:#ffe99a}
-.controls{padding:16px 26px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.control{background:#f4f0ff;color:#5138bd;border-radius:12px;padding:10px 14px;font-weight:bold}.control.stop{color:#bd4761;background:#fff0f2}.status{margin-right:auto;color:var(--muted);font-size:13px}
-.shelf{grid-column:1/-1}.shelf h2{font-size:20px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;text-align:right;cursor:pointer;color:var(--ink)}.card:hover,.card.selected{border-color:var(--violet);box-shadow:0 5px 18px #7459df1c}.card b{display:block;margin:7px 0}.card small{color:var(--muted)}
-.notice{font-size:12px;color:var(--muted);line-height:1.7;margin-top:14px}
-@media(max-width:760px){main{grid-template-columns:1fr}.shelf{grid-column:auto}.cards{grid-template-columns:repeat(2,1fr)}.book{min-height:460px}.cover,.story{padding-right:22px;padding-left:22px}.cover h1{font-size:25px}}
+:root{color-scheme:light;--ink:#28314c;--muted:#707991;--purple:#7054d8;--purple2:#eee9ff;--pink:#ff8cad;--paper:#fff;--line:#eae6f1;--green:#398b71}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 5% 5%,#fff1e8 0,transparent 34%),radial-gradient(ellipse at 95% 15%,#e8e4ff 0,transparent 40%),#f8f8ff;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9c8aec;outline-offset:2px}
+header{max-width:1120px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:24px;font-weight:900;color:var(--purple)}.tag{color:var(--muted);font-size:14px}
+nav{max-width:1120px;margin:0 auto 18px;padding:0 24px;display:flex;gap:8px}.navbtn{border:0;background:transparent;border-radius:14px;padding:10px 15px;color:var(--muted);font-weight:700}.navbtn.active{background:var(--purple2);color:var(--purple)}
+main{max-width:1120px;margin:0 auto 60px;padding:0 20px}.layout{display:grid;grid-template-columns:320px 1fr;gap:20px}.panel,.book,.library,.parent{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;box-shadow:0 15px 45px #42378110}
+.panel{padding:22px;height:max-content}.panel h2,.library h2,.parent h2{margin:0 0 15px;font-size:20px}label{display:block;font-weight:700;font-size:14px;margin:15px 0 7px}
+input,select{width:100%;border:1px solid #ddd8e8;border-radius:12px;padding:12px;background:white;color:var(--ink)}.topics{display:flex;flex-wrap:wrap;gap:7px}.topic{border:1px solid var(--line);border-radius:18px;padding:8px 11px;background:#fff;color:var(--ink)}.topic.active{background:var(--purple2);color:var(--purple);border-color:#b7a9ef}
+.primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:14px;background:var(--purple);color:#fff;font-weight:800;box-shadow:0 7px 18px #7054d833}.secondary{border:0;border-radius:12px;padding:10px 13px;background:var(--purple2);color:var(--purple);font-weight:700}.danger{background:#fff0f2;color:#b5415b}
+.helper{font-size:12px;color:var(--muted);line-height:1.8;margin:13px 0 0}
+.book{min-height:550px;overflow:hidden;display:flex;flex-direction:column}.cover{background:linear-gradient(120deg,#ffdce7,#e5ddff);padding:30px 36px;min-height:155px;position:relative}.cover:after{content:"✦";position:absolute;left:30px;top:8px;font-size:65px;color:#fff9}.eyebrow{font-size:13px;font-weight:bold;color:#6047c0}.cover h1{font-size:28px;margin:10px 0 4px}.cover p{color:#645b7c;margin:0}.story{padding:26px 36px;font-size:19px;line-height:2.1;white-space:pre-line;flex:1}.controls{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.status{margin-right:auto;color:var(--muted);font-size:13px}.speed{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.speed select{width:auto;padding:7px}
+.shelf{grid-column:1/-1}.shelf h2{font-size:19px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.card{width:100%;background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;text-align:right;color:var(--ink)}.card:hover,.card.selected{border-color:var(--purple);box-shadow:0 5px 18px #7054d81a}.card b{display:block;margin:6px 0}.card small{color:var(--muted)}
+.library,.parent{padding:24px}.library-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.library-head h2{margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap}.empty{padding:35px;text-align:center;color:var(--muted);background:#faf9ff;border-radius:16px;line-height:1.8}.parent p{line-height:1.9;color:var(--muted)}.parent-actions{display:flex;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.shelf{grid-column:auto}.cards{grid-template-columns:repeat(2,1fr)}.book{min-height:450px}.cover,.story{padding-left:22px;padding-right:22px}.cover h1{font-size:24px}.tag{display:none}}
+@media(max-width:430px){header{padding:18px 16px}nav{padding:0 14px}main{padding:0 12px}.cards{grid-template-columns:1fr 1fr}.controls{padding:12px}.status{width:100%;margin:4px 0 0}.story{font-size:18px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><span>📚</span>حكاياتي</div><span>قصتك، بطريقتك ✨</span></header>
+<header><div class="brand">📚 حكاياتي</div><div class="tag">حكايات دافئة، بصوتك المفضل ✨</div></header>
+<nav aria-label="القائمة الرئيسية"><button class="navbtn active" data-view="create">اصنع قصة</button><button class="navbtn" data-view="library">مكتبتي</button><button class="navbtn" data-view="parent">للأهل</button></nav>
 <main>
-<section class="panel">
-<h2>اصنع حكاية جديدة</h2>
-<label for="child">اسم الطفل</label><input id="child" maxlength="24" placeholder="مثال: نور">
-<label for="hero">اختر البطل</label><select id="hero"><option value="أرنب صغير">🐰 أرنب صغير</option><option value="قطة فضولية">🐱 قطة فضولية</option><option value="دب لطيف">🐻 دب لطيف</option><option value="رائدة فضاء صغيرة">🚀 رائدة فضاء</option></select>
-<label>موضوع الحكاية</label><div class="topics" id="topics"><button class="topic active" data-topic="صداقة">الصداقة</button><button class="topic" data-topic="شجاعة">الشجاعة</button><button class="topic" data-topic="مشاركة">المشاركة</button><button class="topic" data-topic="خيال">الخيال</button></div>
-<button class="primary" id="make">✨ احكِ لي قصة</button>
-<p class="notice">القصص خيالية ومناسبة للأطفال. اضغط «اقرأ لي» لسماع القصة بصوت عربي إذا كان متاحًا في جهازك.</p>
-</section>
+<section id="createView" class="layout">
+<aside class="panel">
+<h2>اصنع حكاية</h2>
+<label for="child">اسم الطفل</label><input id="child" maxlength="24" placeholder="مثال: نور" autocomplete="off">
+<label for="hero">بطل القصة</label><select id="hero"><option>أرنب صغير</option><option>قطة فضولية</option><option>دب لطيف</option><option>رائدة فضاء صغيرة</option><option>طفل شجاع</option></select>
+<label>موضوع القصة</label><div class="topics" id="topics"><button class="topic active" data-topic="الصداقة">الصداقة</button><button class="topic" data-topic="الشجاعة">الشجاعة</button><button class="topic" data-topic="المشاركة">المشاركة</button><button class="topic" data-topic="الخيال">الخيال</button><button class="topic" data-topic="اللطف">اللطف</button></div>
+<button class="primary" id="make">✨ اصنع لي قصة</button>
+<p class="helper">اختياراتك ومفضلاتك تُحفظ على هذا الجهاز فقط. القراءة الصوتية تعتمد على الأصوات العربية المتاحة في جهازك.</p>
+</aside>
 <section class="book" aria-live="polite">
-<div class="cover"><div class="eyebrow">حكاية اليوم</div><h1 id="title">الأرنب والقمر الصغير</h1><p id="subtitle">قصة قصيرة عن الصداقة</p></div>
-<div class="story" id="story">في ليلة هادئة، رأى أرنب صغير ضوءًا يلمع بين الأشجار.
-اقترب منه فوجد نجمة صغيرة تبحث عن طريق العودة إلى السماء.
-قال الأرنب: «لا تخافي، سأساعدك!»
-سارا معًا حتى وصلا إلى أعلى التل. فرحت النجمة ولوّحت له، وشعر الأرنب بالسعادة لأنه صنع صديقًا جديدًا.
-ومنذ تلك الليلة، كانت النجمة تضيء له كل مساء.</div>
-<div class="controls"><button class="control" id="play">▶ اقرأ لي</button><button class="control" id="pause">⏸ إيقاف مؤقت</button><button class="control stop" id="stop">■ أوقف</button><span class="status" id="status">جاهز للاستماع</span></div>
+<div class="cover"><div class="eyebrow" id="storyTag">حكاية عن الصداقة</div><h1 id="title">الأرنب والقمر الصغير</h1><p id="subtitle">حكاية قصيرة قبل النوم</p></div>
+<div class="story" id="story"></div>
+<div class="controls"><button class="secondary" id="play">▶ اقرأ لي</button><button class="secondary" id="pause">⏸ إيقاف مؤقت</button><button class="secondary danger" id="stop">■ أوقف</button><button class="secondary" id="favorite" aria-pressed="false">♡ أضف للمفضلة</button><label class="speed" for="rate">السرعة <select id="rate"><option value="0.75">هادئة</option><option value="0.9" selected>عادية</option><option value="1.1">أسرع</option></select></label><span class="status" id="status" role="status">جاهز للاستماع</span></div>
 </section>
-<section class="shelf"><h2>قصص جاهزة</h2><div class="cards" id="cards"></div></section>
+<section class="shelf"><h2>اختر حكاية جاهزة</h2><div class="cards" id="cards"></div></section>
+</section>
+<section id="libraryView" class="library" hidden>
+<div class="library-head"><h2>مكتبتي</h2><div class="filters"><button class="secondary" id="allStories">كل القصص</button><button class="secondary" id="favStories">المفضلة ♡</button></div></div><div id="libraryCards" class="cards"></div>
+</section>
+<section id="parentView" class="parent" hidden>
+<h2>إعدادات الأهل</h2>
+<p>لا يحتاج التطبيق إلى حساب أو يرسل اسم الطفل إلى خادم. الاسم والمفضلات والإعدادات محفوظة في مساحة التخزين المحلية للمتصفح.</p>
+<div class="parent-actions"><button class="secondary" id="exportFav">نسخ قائمة المفضلة</button><button class="secondary danger" id="clearData">مسح البيانات المحفوظة</button></div>
+<p class="helper">القصص المضمنة خيالية ومناسبة للصغار. راجع المحتوى والإعدادات مع طفلك، واستخدم جهازًا يدعم صوتًا عربيًا لتفعيل القراءة.</p>
+</section>
 </main>
 <script>
-const stories=[
-{title:"الأرنب والقمر الصغير",theme:"الصداقة",emoji:"🌙",body:"في ليلة هادئة، رأى HERO ضوءًا يلمع بين الأشجار.\nاقترب فوجد نجمة صغيرة تبحث عن طريق العودة إلى السماء. قال NAME: «لا تخافي، سأساعدك!»\nسارا معًا حتى وصلا إلى أعلى التل. فرحت النجمة ولوّحت له، وشعر HERO بالسعادة لأنه صنع صديقًا جديدًا.\nومنذ تلك الليلة، كانت النجمة تضيء له كل مساء."},
-{title:"رحلة فوق الغيوم",theme:"الشجاعة",emoji:"☁️",body:"استيقظ NAME ووجد منطادًا صغيرًا في الحديقة. صعد HERO إلى السلة، وطارا فوق الغيوم.\nهبت نسمة قوية، فتردد NAME قليلًا، ثم تنفس بعمق وقال: «سأحاول بهدوء».\nقاد HERO المنطاد إلى أرض آمنة، وعرف NAME أن الشجاعة تعني أن نواصل المحاولة حتى عندما نشعر بالخوف."},
-{title:"الكعكة الكبيرة",theme:"مشاركة",emoji:"🍰",body:"خبز NAME كعكة لذيذة مع HERO. كانت كبيرة ورائحتها شهية!\nطرق الأصدقاء الباب، فقسّم NAME الكعكة بينهم. اكتشف أن قطعة صغيرة يتقاسمها الجميع تصنع فرحًا كبيرًا.\nضحك الأصدقاء وقال HERO: «أطيب الأشياء هي التي نشاركها!»"},
-{title:"باب إلى عالم الألوان",theme:"خيال",emoji:"🌈",body:"رسم NAME بابًا ملونًا، وفجأة صار الباب حقيقيًا! دخل HERO إلى عالم تطير فيه الفراشات وتغني الأشجار.\nساعد NAME اللون الأزرق في العثور على قوس قزح، فعادت السماء زاهية.\nعندما رجع إلى غرفته، ابتسم NAME وعرف أن الخيال يبدأ بفكرة صغيرة."}
+"use strict";
+const STORIES=[
+{id:"moon",title:"الأرنب والقمر الصغير",theme:"الصداقة",emoji:"🌙",body:"في ليلة هادئة، رأى HERO ضوءًا يلمع بين الأشجار.\nاقترب فوجد نجمة صغيرة تبحث عن طريق العودة إلى السماء. قال NAME: «لا تخافي، سأساعدك!»\nسارا معًا حتى وصلا إلى أعلى التل. فرحت النجمة ولوّحت له، وشعر HERO بالسعادة لأنه صنع صديقًا جديدًا.\nومنذ تلك الليلة، كانت النجمة تضيء له كل مساء."},
+{id:"clouds",title:"رحلة فوق الغيوم",theme:"الشجاعة",emoji:"☁️",body:"استيقظ NAME ووجد منطادًا صغيرًا في الحديقة. صعد HERO إلى السلة، وطارا فوق الغيوم.\nهبت نسمة قوية، فتردد NAME قليلًا، ثم تنفس بعمق وقال: «سأحاول بهدوء».\nقاد HERO المنطاد إلى أرض آمنة، وعرف NAME أن الشجاعة هي أن نطلب المساعدة ونحاول من جديد."},
+{id:"cake",title:"الكعكة الكبيرة",theme:"المشاركة",emoji:"🍰",body:"خبز NAME كعكة لذيذة مع HERO. كانت كبيرة ورائحتها شهية!\nطرق الأصدقاء الباب، فقسّم NAME الكعكة بينهم. اكتشف أن قطعة صغيرة يتقاسمها الجميع تصنع فرحًا كبيرًا.\nضحك الأصدقاء وقال HERO: «أطيب الأشياء هي التي نشاركها!»"},
+{id:"colors",title:"باب إلى عالم الألوان",theme:"الخيال",emoji:"🌈",body:"رسم NAME بابًا ملونًا، وفجأة صار الباب حقيقيًا! دخل HERO إلى عالم تطير فيه الفراشات وتغني الأشجار.\nساعد NAME اللون الأزرق في العثور على قوس قزح، فعادت السماء زاهية.\nعندما رجع إلى غرفته، ابتسم NAME وعرف أن الخيال يبدأ بفكرة صغيرة."},
+{id:"garden",title:"حديقة الكلمات الطيبة",theme:"اللطف",emoji:"🌷",body:"زرع NAME بذرة صغيرة مع HERO. كل يوم كانا يسقيانها ويقولان لها كلمات طيبة.\nكبرت البذرة وصارت زهرة جميلة، فدعا NAME أصدقاءه ليروها. ابتسم الجميع، وصارت الحديقة أجمل عندما اعتنى بها الأصدقاء معًا."},
+{id:"kite",title:"الطائرة الورقية",theme:"الصداقة",emoji:"🪁",body:"صنع NAME طائرة ورقية زرقاء مع HERO. عندما هب الهواء، ارتفعت عاليًا ثم علقت في غصن شجرة.\nتعاون الأصدقاء وطلبوا مساعدة البستاني، فعادت الطائرة إليهم. قال NAME: «معًا نجد حلًا لكل مشكلة!»"},
+{id:"shell",title:"الصدفة العجيبة",theme:"الشجاعة",emoji:"🐚",body:"في نزهة على الشاطئ، وجد NAME صدفة تصدر لحنًا لطيفًا. تبع HERO صوتها حتى وجدا سلحفاة صغيرة تبحث عن أمها.\nساعداها بهدوء حتى التقيا بأمها قرب الماء. فرح NAME لأنه تحلى بالشجاعة وطلب المساعدة من شخص كبير."},
+{id:"stars",title:"نجوم للجميع",theme:"المشاركة",emoji:"⭐",body:"كان لدى NAME صندوق مليء بالنجوم الورقية اللامعة. أراد HERO أن يزيّن غرفته، لكن أصدقاءه أرادوا المشاركة أيضًا.\nصنعوا معًا سماء كبيرة وعلّقوا النجوم في الصف. اكتشف NAME أن العمل المشترك يجعل الفكرة أجمل."}
 ];
-let chosen=stories[0],topic="الصداقة";
-function render(s){chosen=s;document.getElementById("title").textContent=s.title;document.getElementById("subtitle").textContent="قصة قصيرة عن "+s.theme;const name=document.getElementById("child").value.trim()||"صديقنا";const hero=document.getElementById("hero").value;document.getElementById("story").textContent=s.body.replaceAll("NAME",name).replaceAll("HERO",hero);document.querySelectorAll(".card").forEach(c=>c.classList.toggle("selected",c.dataset.title===s.title));stopReading()}
-function makeStory(){const matches=stories.filter(s=>s.theme===topic);const s=matches[0]||stories[Math.floor(Math.random()*stories.length)];render(s)}
-function stopReading(){if("speechSynthesis"in window)window.speechSynthesis.cancel();document.getElementById("status").textContent="جاهز للاستماع"}
-document.querySelectorAll(".topic").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".topic").forEach(x=>x.classList.remove("active"));b.classList.add("active");topic=b.dataset.topic}));
-document.getElementById("make").addEventListener("click",makeStory);
-document.getElementById("child").addEventListener("input",()=>render(chosen));
-document.getElementById("hero").addEventListener("change",()=>render(chosen));
-document.getElementById("cards").innerHTML=stories.map(s=>'<button class="card" data-title="'+s.title+'"><span style="font-size:24px">'+s.emoji+'</span><b>'+s.title+'</b><small>'+s.theme+'</small></button>').join("");
-document.querySelectorAll(".card").forEach((c,i)=>c.addEventListener("click",()=>render(stories[i])));
-document.getElementById("play").addEventListener("click",()=>{if(!("speechSynthesis"in window)){document.getElementById("status").textContent="ميزة القراءة الصوتية غير متاحة في هذا المتصفح";return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById("story").textContent);u.lang="ar";u.rate=.88;const voices=window.speechSynthesis.getVoices();const ar=voices.find(v=>v.lang.toLowerCase().startsWith("ar"));if(ar)u.voice=ar;u.onstart=()=>document.getElementById("status").textContent="القصة تُقرأ الآن…";u.onend=()=>document.getElementById("status").textContent="انتهت القصة";u.onerror=()=>document.getElementById("status").textContent="تعذرت القراءة الصوتية";window.speechSynthesis.speak(u)});
-document.getElementById("pause").addEventListener("click",()=>{if("speechSynthesis"in window){if(window.speechSynthesis.paused){window.speechSynthesis.resume();document.getElementById("status").textContent="القصة تُقرأ الآن…"}else if(window.speechSynthesis.speaking){window.speechSynthesis.pause();document.getElementById("status").textContent="متوقفة مؤقتًا"}}});
-document.getElementById("stop").addEventListener("click",stopReading);
-render(stories[0]);
+const $=id=>document.getElementById(id);
+const STORE="hikayati-v1";
+let saved={name:"",hero:"أرنب صغير",favorites:[],rate:"0.9"};
+let current=STORIES[0],activeTopic="الصداقة",libraryFilter="all";
+try{const data=JSON.parse(localStorage.getItem(STORE)||"{}");saved={...saved,...data};if(!Array.isArray(saved.favorites))saved.favorites=[]}catch(e){}
+$("child").value=saved.name||"";$("hero").value=saved.hero||"أرنب صغير";$("rate").value=saved.rate||"0.9";
+function save(){try{localStorage.setItem(STORE,JSON.stringify(saved));return true}catch(e){setStatus("تعذر الحفظ على هذا الجهاز");return false}}
+function setStatus(text){$("status").textContent=text}
+function stopSpeech(){if("speechSynthesis"in window)window.speechSynthesis.cancel();setStatus("جاهز للاستماع")}
+function storyText(story){const name=$("child").value.trim()||"صديقنا";return story.body.replace(/NAME/g,name).replace(/HERO/g,$("hero").value)}
+function isFavorite(id){return saved.favorites.includes(id)}
+function updateFavorite(){const on=isFavorite(current.id);$("favorite").textContent=on?"♥ في المفضلة":"♡ أضف للمفضلة";$("favorite").setAttribute("aria-pressed",String(on))}
+function renderStory(story){current=story;stopSpeech();$("title").textContent=story.title;$("storyTag").textContent="حكاية عن "+story.theme;$("subtitle").textContent="قصة قصيرة — "+story.emoji;$("story").textContent=storyText(story);updateFavorite();document.querySelectorAll(".card").forEach(c=>c.classList.toggle("selected",c.dataset.story===story.id))}
+function makeStory(){const options=STORIES.filter(s=>s.theme===activeTopic);const story=options[Math.floor(Math.random()*options.length)]||STORIES[0];renderStory(story)}
+function cardMarkup(s){return '<button class="card" data-story="'+s.id+'"><span style="font-size:24px" aria-hidden="true">'+s.emoji+'</span><b>'+s.title+'</b><small>'+s.theme+(isFavorite(s.id)?" · ♥ محفوظة":"")+'</small></button>'}
+function bindCards(container){container.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>{const s=STORIES.find(x=>x.id===c.dataset.story);if(s){renderStory(s);showView("create")}}))}
+function renderLibrary(){const list=libraryFilter==="favorites"?STORIES.filter(s=>isFavorite(s.id)):STORIES;if(!list.length){$("libraryCards").innerHTML='<div class="empty">ما حفظت أي قصة بعد.<br>ارجع للقصة واضغط «أضف للمفضلة».</div>';return}$("libraryCards").innerHTML=list.map(cardMarkup).join("");bindCards($("libraryCards"))}
+function showView(view){document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("createView").hidden=view!=="create";$("libraryView").hidden=view!=="library";$("parentView").hidden=view!=="parent";if(view==="library")renderLibrary()}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll(".topic").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".topic").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeTopic=b.dataset.topic}));
+$("make").addEventListener("click",makeStory);
+$("child").addEventListener("input",()=>{saved.name=$("child").value.slice(0,24);save();$("story").textContent=storyText(current)});
+$("hero").addEventListener("change",()=>{saved.hero=$("hero").value;save();$("story").textContent=storyText(current)});
+$("rate").addEventListener("change",()=>{saved.rate=$("rate").value;save()});
+$("cards").innerHTML=STORIES.slice(0,4).map(cardMarkup).join("");bindCards($("cards"));
+$("favorite").addEventListener("click",()=>{saved.favorites=isFavorite(current.id)?saved.favorites.filter(id=>id!==current.id):[...saved.favorites,current.id];save();updateFavorite();renderLibrary()});
+$("allStories").addEventListener("click",()=>{libraryFilter="all";renderLibrary()});$("favStories").addEventListener("click",()=>{libraryFilter="favorites";renderLibrary()});
+$("play").addEventListener("click",()=>{if(!("speechSynthesis"in window)||!("SpeechSynthesisUtterance"in window)){setStatus("القراءة الصوتية غير مدعومة في هذا المتصفح");return}stopSpeech();const utterance=new SpeechSynthesisUtterance($("story").textContent);utterance.lang="ar";utterance.rate=Number($("rate").value)||.9;const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"));if(voice)utterance.voice=voice;utterance.onstart=()=>setStatus(voice?"القصة تُقرأ الآن بصوت عربي":"القصة تُقرأ الآن؛ قد يستخدم الجهاز صوتًا افتراضيًا");utterance.onend=()=>setStatus("انتهت القصة");utterance.onerror=()=>setStatus("تعذرت القراءة؛ تحقق من إعدادات الصوت");window.speechSynthesis.speak(utterance)});
+$("pause").addEventListener("click",()=>{if(!("speechSynthesis"in window))return;if(window.speechSynthesis.speaking&&!window.speechSynthesis.paused){window.speechSynthesis.pause();setStatus("متوقفة مؤقتًا")}else if(window.speechSynthesis.paused){window.speechSynthesis.resume();setStatus("القصة تُقرأ الآن")}});
+$("stop").addEventListener("click",stopSpeech);
+$("clearData").addEventListener("click",()=>{if(!window.confirm("هل تريد مسح الاسم والمفضلة والإعدادات المحفوظة على هذا الجهاز؟"))return;localStorage.removeItem(STORE);saved={name:"",hero:"أرنب صغير",favorites:[],rate:"0.9"};$("child").value="";$("hero").value=saved.hero;$("rate").value=saved.rate;renderStory(current);renderLibrary();setStatus("تم مسح البيانات")});
+$("exportFav").addEventListener("click",async()=>{const names=STORIES.filter(s=>isFavorite(s.id)).map(s=>s.title);const text=names.length?names.join("\n"):"لا توجد قصص مفضلة";try{await navigator.clipboard.writeText(text);setStatus("نُسخت أسماء المفضلة")}catch(e){setStatus(text)}});
+renderStory(current);
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html>
