@@ -24,11 +24,11 @@ module.exports = async function handler(req, res) {
   if (!process.env.OPENAI_API_KEY) {
     return res.status(503).json({ error: "خدمة القصص غير مفعّلة بعد. أضف مفتاح OpenAI في إعدادات الاستضافة." });
   }
-  if (!allowed(req)) {
+  const origin = req.headers.origin;\n  const host = req.headers.host;\n  if (origin && host && new URL(origin).host !== host) {\n    return res.status(403).json({ error: "الطلب غير مسموح من هذا الموقع." });\n  }\n  if (!String(req.headers["content-type"] || "").includes("application/json")) {\n    return res.status(415).json({ error: "نوع الطلب غير مدعوم." });\n  }\n  if (!allowed(req)) {
     return res.status(429).json({ error: "وصلت إلى حد الطلبات المؤقت. حاول بعد قليل." });
   }
 
-  const body = req.body || {};
+  const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
   const heroes = ["أرنب صغير", "قطة فضولية", "دب لطيف", "رائدة فضاء صغيرة", "طفل شجاع"];
   const themes = ["الصداقة", "الشجاعة", "المشاركة", "الخيال", "اللطف"];
   const ages = ["3-5", "6-8", "9-12"];
@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
   const theme = themes.includes(body.theme) ? body.theme : themes[0];
   const age = ages.includes(body.age) ? body.age : "6-8";
 
-  const textResponse = await fetch("https://api.openai.com/v1/responses", {
+  let textResponse;\n  try {\n    textResponse = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: { "Authorization": "Bearer " + process.env.OPENAI_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -71,7 +71,7 @@ module.exports = async function handler(req, res) {
     return res.status(502).json({ error: "تعذر توليد القصة من خدمة الذكاء الاصطناعي." });
   }
   const textData = await textResponse.json();
-  const output = textData.output_text;
+  const output = textData.output_text || (textData.output || []).flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text).join("");
   if (!output) return res.status(502).json({ error: "لم تصل قصة قابلة للعرض. حاول مرة أخرى." });
 
   let story;
