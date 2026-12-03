@@ -1,0 +1,14 @@
+{
+  "name": "حكاياتي — قصص مصوّرة للأطفال",
+  "short_name": "حكاياتي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f8ff",
+  "theme_color": "#7054d8",
+  "description": "أنشئ قصة عربية مصوّرة واقرأها بصوت عالٍ.",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
