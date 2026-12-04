@@ -174,15 +174,17 @@ function splitForSpeech(value){
 function speakText(value,announce=true){
  if(!("speechSynthesis"in window)||!("SpeechSynthesisUtterance"in window)){setStatus("متصفحك لا يدعم القراءة الصوتية. جرّب Chrome أو حدّث المتصفح.");return}
  const text=value.trim();if(!text){setStatus("لا يوجد نص لقراءته");return}
- stopSpeech();const run=speechRunId;activeChunks=splitForSpeech(text);activeChunkIndex=0;const voice=selectedVoice();
+ stopSpeech();const voice=selectedVoice();
+ if(!voice){setStatus("لا يوجد صوت عربي مثبت في المتصفح. لن نستخدم صوتًا بلغة أخرى. ثبّت صوتًا عربيًا ثم أعد المحاولة.");return}
+ const run=speechRunId;activeChunks=splitForSpeech(text);activeChunkIndex=0;
  const next=()=>{if(run!==speechRunId)return;if(activeChunkIndex>=activeChunks.length){setAudioProgress();setStatus("اكتملت قراءة القصة 🌟");markStoryRead();return}
- const utterance=new SpeechSynthesisUtterance(activeChunks[activeChunkIndex]);utterance.lang=voice?.lang||"ar";utterance.rate=Number($("rate").value)||.9;if(voice)utterance.voice=voice;
- utterance.onstart=()=>{if(run===speechRunId)setStatus(voice?"تُقرأ القصة بالصوت العربي المختار":"تُقرأ القصة بصوت الجهاز")};
+ const utterance=new SpeechSynthesisUtterance(activeChunks[activeChunkIndex]);utterance.lang=voice.lang||"ar";utterance.voice=voice;utterance.rate=Number($("rate").value)||.9;
+ utterance.onstart=()=>{if(run===speechRunId)setStatus("تُقرأ القصة بالصوت العربي المختار")};
  utterance.onend=()=>{if(run!==speechRunId)return;activeChunkIndex++;setAudioProgress();setTimeout(next,80)};
  utterance.onerror=(event)=>{if(run!==speechRunId||event.error==="canceled"||event.error==="interrupted")return;setStatus("تعذرت القراءة الصوتية. تحقق من إعدادات تحويل النص إلى كلام في جهازك.");};
  speechSynthesis.speak(utterance);
  };
- if(announce&&!voice&&!availableVoices().some(v=>/^ar([_-]|$)/i.test(v.lang||"")))setStatus("لا يوجد صوت عربي مثبت؛ سنجرب صوت الجهاز الافتراضي.");
+ if(announce)setStatus("يتم استخدام صوت عربي فقط، دون الرجوع إلى لغة الجهاز.");
  // A short delay after cancel avoids a common Android speech queue race.
  setTimeout(next,220);
 }
