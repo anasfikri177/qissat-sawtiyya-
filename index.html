@@ -22,6 +22,46 @@ input,select{width:100%;border:1px solid #ddd8e8;border-radius:12px;padding:12px
 [hidden]{display:none!important}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.shelf{grid-column:auto}.cards{grid-template-columns:repeat(2,1fr)}.book{min-height:450px}.cover,.story{padding-left:22px;padding-right:22px}.cover h1{font-size:24px}.tag{display:none}}
 @media(max-width:430px){header{padding:18px 16px}nav{padding:0 14px}main{padding:0 12px}.cards{grid-template-columns:1fr 1fr}.controls{padding:12px}.status{width:100%;margin:4px 0 0}.story{font-size:18px}}
+
+/* Creative refresh — warm, storybook-like visual system */
+:root{--ink:#292744;--muted:#77738f;--purple:#7656d8;--purple2:#f0eaff;--pink:#f58eaa;--line:#eee8f5;--green:#4b9b7e}
+body{background:radial-gradient(ellipse at 8% 0%,#fff0e8 0,transparent 32%),radial-gradient(ellipse at 95% 10%,#e8e3ff 0,transparent 36%),linear-gradient(180deg,#fbf8ff,#f7f8ff);font-family: "Tahoma","Arial",sans-serif}
+header{padding-top:26px;padding-bottom:24px}
+.brand{font-size:28px;letter-spacing:-.7px}
+nav{position:sticky;top:0;z-index:5;padding-top:8px;padding-bottom:8px;background:#fbf8fff0;backdrop-filter:blur(14px);border-bottom:1px solid #eee8f5}
+.navbtn{transition:background .2s,color .2s,transform .2s}.navbtn:hover{transform:translateY(-1px);background:#f4f0ff}
+main{padding-top:10px}
+.panel,.book,.library,.parent{border-color:#ece5f4;box-shadow:0 18px 55px #46316d12}
+.panel{background:linear-gradient(160deg,#fff 0%,#fffaff 100%);padding:25px}
+.panel h2{font-size:22px;letter-spacing:-.4px}
+label{color:#48435f}
+input,select{border-color:#e5deef;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:#9b83e9;box-shadow:0 0 0 4px #7656d817;outline:0}
+.topic{transition:all .18s}.topic:hover{border-color:#b7a7ee;transform:translateY(-1px)}
+.primary{background:linear-gradient(120deg,#7656d8,#9274e8);box-shadow:0 9px 22px #7656d833;transition:transform .2s,box-shadow .2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px #7656d844}
+.book{background:#fff;position:relative}
+.cover{background:linear-gradient(115deg,#ffe3eb 0%,#f0e5ff 54%,#e2f5f0 100%);padding:34px 38px;min-height:170px}
+.cover h1{font-size:clamp(25px,3vw,34px);line-height:1.45;color:#342b58}
+.eyebrow{display:inline-block;background:#ffffffa8;border:1px solid #ffffffc9;padding:5px 11px;border-radius:30px}
+.illustration{padding:22px 28px 0}
+.illustrationArt{height:260px;border:1px solid #f2e8f6;background:radial-gradient(circle at 50% 34%,#fff 0 21%,transparent 22%),linear-gradient(135deg,#fff0f4,#eeeaff 55%,#e5f7ef);font-size:120px}
+.story{font-size:20px;line-height:2.15;color:#393550;padding-top:28px;padding-bottom:32px}
+.controls{background:#fffdfd;position:sticky;bottom:0}
+.secondary{transition:transform .18s,background .18s}.secondary:hover{transform:translateY(-1px);background:#e9e1ff}
+.danger:hover{background:#ffe5eb}
+.status{font-weight:700;color:#6f668c}
+.cards{gap:13px}
+.card{min-height:125px;padding:16px;background:linear-gradient(150deg,#fff,#fffaff);transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover,.card.selected{transform:translateY(-2px);border-color:#b7a4ef;box-shadow:0 10px 25px #60449d16}
+.card b{line-height:1.65}
+.shelf h2{display:flex;align-items:center;gap:10px}
+#storyCount{font-size:12px;background:#eee9ff;color:#7656d8;padding:4px 9px;border-radius:20px}
+.library,.parent{background:#fff;padding:28px}
+.empty{border:1px dashed #dcd2ee;background:#fcfaff}
+@media(max-width:780px){header{padding:18px 18px}.panel{padding:20px}.cover{padding:25px 23px}.illustrationArt{height:220px}.story{font-size:18px;line-height:2.05;padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -113,7 +153,7 @@ function storyText(s){const name=$("child").value.trim()||"صديقنا";return 
 function isFavorite(id){return saved.favorites.includes(id)}
 function updateFavorite(){const on=isFavorite(current.id);$("favorite").textContent=on?"♥ في المفضلة":"♡ أضف للمفضلة";$("favorite").setAttribute("aria-pressed",String(on))}
 function renderStory(s){current=s;stopSpeech();$("title").textContent=s.title;$("storyTag").textContent="حكاية عن "+s.theme;$("subtitle").textContent="قصة قصيرة — "+s.emoji;$("story").textContent=storyText(s);$("lesson").textContent=s.lesson?"نتعلم: "+s.lesson:"";$("illustrationArt").textContent=s.emoji||"📚";$("illustrationBox").hidden=false;updateFavorite();document.querySelectorAll(".card").forEach(c=>c.classList.toggle("selected",c.dataset.story===s.id))}
-function makeStory(){const options=STORIES.filter(s=>s.theme===activeTopic);renderStory(options[Math.floor(Math.random()*options.length)]||STORIES[0])}
+function makeStory(){const options=STORIES.filter(s=>s.theme===activeTopic);const choices=options.length>1?options.filter(s=>s.id!==current.id):options;renderStory(choices[Math.floor(Math.random()*choices.length)]||STORIES[0])}
 function cardMarkup(s){return '<button class="card" data-story="'+s.id+'"><span style="font-size:24px" aria-hidden="true">'+s.emoji+'</span><b>'+s.title+'</b><small>'+s.theme+(isFavorite(s.id)?" · ♥ محفوظة":"")+'</small></button>'}
 function bindCards(box){box.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>{const s=STORIES.find(x=>x.id===c.dataset.story);if(s){renderStory(s);showView("create")}}))}
 function renderLibrary(){const list=libraryFilter==="favorites"?STORIES.filter(s=>isFavorite(s.id)):STORIES;const box=$("libraryCards");box.replaceChildren();$("allStories").textContent="كل القصص ("+STORIES.length+")";if(!list.length){const e=document.createElement("p");e.className="empty";e.textContent="لا توجد قصص مفضلة بعد.";box.appendChild(e);return}const shown=list.slice(0,(libraryPage+1)*60);box.innerHTML=shown.map(cardMarkup).join("");bindCards(box);if(shown.length<list.length){const more=document.createElement("button");more.className="secondary";more.textContent="عرض المزيد";more.addEventListener("click",()=>{libraryPage++;renderLibrary()});box.appendChild(more)}}
