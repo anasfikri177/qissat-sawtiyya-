@@ -4,10 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "vite build"
-  },
-  "dependencies": {
-    "nabra-tts": "0.1.0"
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "vite": "^6.3.5"
