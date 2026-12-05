@@ -95,7 +95,7 @@ input:focus,select:focus{border-color:#9b83e9;box-shadow:0 0 0 4px #7656d817;out
 <h2>إعدادات الأهل</h2>
 <p>لا يحتاج التطبيق إلى حساب ولا يرسل أي بيانات إلى الإنترنت. الاسم والمفضلات محفوظة على هذا الجهاز فقط.</p><p id="readingStats" class="reading-stats" aria-live="polite">جارٍ تحميل إحصاءات القراءة…</p>
 <div class="parent-actions"><button class="secondary" id="exportFav">نسخ قائمة المفضلة</button><button class="secondary danger" id="clearData">مسح البيانات المحفوظة</button></div>
-<p class="helper">القصص المضمنة خيالية ومناسبة للصغار. راجع المحتوى والإعدادات مع طفلك، واستخدم جهازًا يدعم صوتًا عربيًا لتفعيل القراءة.</p>
+<p class="helper">القصص المضمنة خيالية ومناسبة للصغار. راجع المحتوى والإعدادات مع طفلك، وتحتاج القراءة الصوتية إلى اتصال بالإنترنت عند طلب إنشاء الصوت العربي.</p>
 </section>
 </main>
 <script>
@@ -178,7 +178,6 @@ async function speakText(value,announce=true){
    if(run!==speechRunId)return;
    const audio=new Audio("data:audio/mp3;base64,"+data.audioContent);cloudAudio=audio;
    audio.onplay=()=>{if(run===speechRunId)setStatus("تُقرأ القصة بصوت عربي فصيح مستقل")};
-   audio.onended=()=>{if(run===speechRunId){activeChunkIndex=i+1;setAudioProgress()}};
    await new Promise((resolve,reject)=>{
     audio.onended=()=>{if(run===speechRunId){activeChunkIndex=i+1;setAudioProgress()}resolve()};
     audio.onerror=()=>reject(new Error("تعذر تشغيل المقطع الصوتي"));
