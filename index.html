@@ -165,7 +165,13 @@ async function loadNabra(){
  if(nabraLoadPromise)return nabraLoadPromise;
  nabraLoadPromise=(async()=>{
   setStatus("جارٍ تحميل محرك نبرة الصوتي لأول مرة…");
-  const {NabraTTS}=await import("https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm");
+  let NabraTTS;
+  try {
+   ({NabraTTS}=await import("https://esm.sh/nabra-tts@0.1.0?bundle"));
+  } catch(firstError) {
+   try { ({NabraTTS}=await import("https://cdn.jsdelivr.net/npm/nabra-tts@0.1.0/+esm")); }
+   catch(secondError) { throw new Error("تعذر تحميل مكتبة نبرة من مصادر التحميل. جرّب شبكة إنترنت أخرى أو أوقف مانع الإعلانات ثم أعد المحاولة."); }
+  }
   nabraEngine=await NabraTTS.load({dtype:"fp16",device:"auto",onProgress:({file,loaded,total})=>{
    if(total>0)setStatus("تحميل محرك نبرة: "+Math.round(loaded/total*100)+"٪");
   }});
