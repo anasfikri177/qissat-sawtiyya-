@@ -175,7 +175,7 @@ async function loadNabra(){
  return nabraLoadPromise;
 }
 function splitForSpeech(value){
- const words=value.replace(/\\s+/g," ").trim().split(" ");const chunks=[];let part="";
+ const words=value.replace(/\s+/g," ").trim().split(" ");const chunks=[];let part="";
  for(const word of words){if(!word)continue;const next=part?part+" "+word:word;if(next.length>145&&part){chunks.push(part);part=word}else part=next;if(/[.!؟؛]$/.test(word)&&part.length>45){chunks.push(part);part=""}}
  if(part)chunks.push(part);return chunks;
 }
