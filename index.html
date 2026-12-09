@@ -157,8 +157,19 @@ function renderReadingStats(){const el=$("readingStats");if(el)el.textContent="�
 function markStoryRead(){saved.readCount=(saved.readCount||0)+1;if(!saved.readStories.includes(current.id))saved.readStories.push(current.id);save();renderReadingStats()}
 let speechRunId=0,activeChunks=[],activeChunkIndex=0;
 function setAudioProgress(){const total=activeChunks.length;const pct=total?Math.min(100,Math.round(activeChunkIndex/total*100)):0;$("audioProgress").style.width=pct+"%"}
-let cloudAudio=null,cloudPaused=false,preparedAudioUrl=null,preparedText="",preparedSpeed=null;
-function stopSpeech(){speechRunId++;if(cloudAudio){cloudAudio.pause();cloudAudio.removeAttribute("src");cloudAudio=null}cloudPaused=false;activeChunks=[];activeChunkIndex=0;setAudioProgress();setStatus("جاهز للاستماع")}
+let audioContext=null,activeSources=[];
+function stopSpeech(){
+ speechRunId++;
+ for(const source of activeSources){try{source.stop()}catch(e){}}
+ activeSources=[];
+ activeChunks=[];activeChunkIndex=0;setAudioProgress();setStatus("جاهز للاستماع");
+}
+function getAudioContext(){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)throw new Error("المتصفح لا يدعم تشغيل الصوت");
+ if(!audioContext||audioContext.state==="closed")audioContext=new AudioContextClass();
+ return audioContext;
+}
 let nabraEngine=null,nabraLoadPromise=null;
 function refreshVoices(){const select=$("voice");if(select){select.replaceChildren(new Option("نبرة — العربية الفصحى","nabra-msa"));select.disabled=true}}
 async function loadNabra(){
@@ -174,37 +185,67 @@ async function loadNabra(){
  })().catch(error=>{nabraLoadPromise=null;throw error});
  return nabraLoadPromise;
 }
-function playPreparedAudio(run){
- const audio=new Audio(preparedAudioUrl);cloudAudio=audio;cloudPaused=false;
- audio.onplay=()=>{if(run===speechRunId)setStatus("تُقرأ القصة بصوت نبرة — العربية الفصحى")};
- audio.onended=()=>{if(run===speechRunId){activeChunkIndex=1;setAudioProgress();setStatus("اكتملت قراءة القصة 🌟");markStoryRead();cloudAudio=null}};
- audio.onerror=()=>{if(run===speechRunId)setStatus("تعذر تشغيل الصوت على هذا المتصفح")};
- const playing=audio.play();
- playing.then(()=>{if(run===speechRunId)setStatus("تُقرأ القصة بصوت نبرة — العربية الفصحى")}).catch(error=>{
-  if(run===speechRunId)setStatus(error?.name==="NotAllowedError"?"اضغط «اقرأ لي» لبدء تشغيل الصوت.":("تعذر تشغيل الصوت: "+(error?.message||"خطأ غير معروف")));
- });
-}
-async function speakText(value,announce=true){
- const text=value.trim();if(!text){setStatus("لا يوجد نص لقراءته");return}
- stopSpeech();const run=speechRunId;activeChunks=[text];activeChunkIndex=0;setAudioProgress();
- const speed=Number($("rate").value)||.9;
- if(preparedAudioUrl&&preparedText===text&&preparedSpeed===speed){
-  setStatus("جارٍ تشغيل الصوت…");playPreparedAudio(run);return;
- }
+async function playNabraStream(text,speed,run,context,resumePromise){
  try{
-  const engine=await loadNabra();
+  await resumePromise;
   if(run!==speechRunId)return;
-  setStatus("جارٍ إنشاء التسجيل الصوتي…");
-  const result=await engine.generate(text,{speed});
-  if(run!==speechRunId)return;
-  if(preparedAudioUrl)URL.revokeObjectURL(preparedAudioUrl);
-  preparedAudioUrl=URL.createObjectURL(engine.toWav(result.audio));
-  preparedText=text;preparedSpeed=speed;
-  setStatus("تم تجهيز الصوت بنجاح. اضغط «اقرأ لي» مرة أخرى لسماعه ▶");
+  setStatus("جارٍ توليد الصوت العربي…");
+  activeChunks=[text];activeChunkIndex=0;setAudioProgress();
+  let nextStart=context.currentTime;
+  let pending=0,finishedGenerating=false,chunkCount=0;
+  let resolvePlayback;
+  const playbackDone=new Promise(resolve=>{resolvePlayback=resolve});
+  for await(const chunk of nabraEngine.stream(text,{speed})){
+   if(run!==speechRunId)return;
+   if(!chunk.audio||!chunk.audio.length)continue;
+   const sampleRate=chunk.sampleRate||nabraEngine.sampleRate||24000;
+   const buffer=context.createBuffer(1,chunk.audio.length,sampleRate);
+   buffer.copyToChannel(chunk.audio,0);
+   const source=context.createBufferSource();
+   source.buffer=buffer;source.connect(context.destination);
+   const startAt=Math.max(nextStart,context.currentTime+0.02);
+   nextStart=startAt+buffer.duration;
+   pending++;chunkCount++;activeSources.push(source);
+   source.onended=()=>{
+    pending--;
+    if(finishedGenerating&&pending===0)resolvePlayback();
+   };
+   source.start(startAt);
+   if(chunkCount===1)setStatus("تُقرأ القصة بصوت نبرة…");
+  }
+  finishedGenerating=true;
+  if(chunkCount===0){setStatus("لم يُنتج محرك نبرة أي بيانات صوتية. أعد المحاولة.");return}
+  if(pending===0)resolvePlayback();
+  await playbackDone;
+  if(run===speechRunId){
+   activeChunkIndex=1;setAudioProgress();
+   setStatus("اكتملت قراءة القصة 🌟");markStoryRead();activeSources=[];
+  }
  }catch(error){
-  if(run!==speechRunId)return;
-  setStatus(error?.message||"تعذر تجهيز الصوت. تحقق من الإنترنت ثم أعد المحاولة.");
+  if(run===speechRunId)setStatus("تعذر تشغيل الصوت: "+(error?.message||"خطأ غير معروف"));
  }
+}
+function speakText(value,announce=true){
+ const text=value.trim();
+ if(!text){setStatus("لا يوجد نص لقراءته");return}
+ stopSpeech();
+ const run=speechRunId;
+ const speed=Number($("rate").value)||.9;
+ let context,resumePromise;
+ try{
+  context=getAudioContext();
+  // Resume synchronously from the tap, before model work or synthesis begins.
+  resumePromise=context.state==="suspended"?context.resume():Promise.resolve();
+ }catch(error){setStatus(error?.message||"تعذر تهيئة مشغل الصوت");return}
+ if(!nabraEngine){
+  loadNabra().then(()=>{
+   if(run===speechRunId)setStatus("تم تحميل محرك نبرة بنجاح. اضغط «اقرأ لي» مرة أخرى لبدء الصوت.");
+  }).catch(error=>{
+   if(run===speechRunId)setStatus(error?.message||"تعذر تحميل محرك الصوت. تحقق من الإنترنت.");
+  });
+  return;
+ }
+ playNabraStream(text,speed,run,context,resumePromise);
 }
 function storyText(s){const name=$("child").value.trim()||"صديقنا";let text=s.body.replace(/NAME/g,name).replace(/HERO/g,$("hero").value)+(sampleExtras[s.id]?"\n\n"+sampleExtras[s.id].replace(/NAME/g,name).replace(/HERO/g,$("hero").value):"");const parts=text.split(/\n\n/);if(saved.length==="short")text=parts.slice(0,Math.max(3,Math.ceil(parts.length*.6))).join("\n\n");if(saved.length==="long")text+="\n\nوقبل أن تنتهي المغامرة، جلس الأصدقاء يتذكرون كيف بدأ كل شيء. اكتشف كل واحد أن فكرته الصغيرة ساعدت المجموعة، وأن الاستماع والهدوء وطلب المساعدة من شخص موثوق يجعلون الطريق أسهل.\n\nاسأل نفسك: ما الشيء الجميل الذي يمكنك فعله اليوم لشخص تحبه؟";return text}
 function isFavorite(id){return saved.favorites.includes(id)}
