@@ -160,8 +160,11 @@ function setAudioProgress(){const total=activeChunks.length;const pct=total?Math
 let audioContext=null,activeSources=[];
 function stopSpeech(){
  speechRunId++;
- for(const source of activeSources){try{source.stop()}catch(e){}}
  activeSources=[];
+ if(audioContext&&audioContext.state!=="closed"){
+  const oldContext=audioContext;audioContext=null;
+  oldContext.close().catch(()=>{});
+ }
  activeChunks=[];activeChunkIndex=0;setAudioProgress();setStatus("جاهز للاستماع");
 }
 function getAudioContext(){
@@ -244,7 +247,7 @@ $("favorite").addEventListener("click",()=>{saved.favorites=isFavorite(current.i
 $("allStories").addEventListener("click",()=>{libraryFilter="all";libraryPage=0;renderLibrary()});$("favStories").addEventListener("click",()=>{libraryFilter="favorites";libraryPage=0;renderLibrary()});
 $("play").addEventListener("click",()=>speakText($("story").textContent));$("testVoice").addEventListener("click",()=>speakText("مرحبًا! هذا اختبار للصوت العربي في تطبيق حكاياتي.",false));$("voice").addEventListener("change",()=>stopSpeech());
 $("pause").addEventListener("click",async()=>{
- if(!audioContext||!activeSources.length){setStatus("لا توجد قراءة نشطة لإيقافها مؤقتًا");return}
+ if(!audioContext||audioContext.state==="closed"){setStatus("لا توجد قراءة نشطة لإيقافها مؤقتًا");return}
  try{
   if(audioContext.state==="running"){await audioContext.suspend();setStatus("القراءة متوقفة مؤقتًا")}
   else if(audioContext.state==="suspended"){await audioContext.resume();setStatus("استؤنفت القراءة")}
