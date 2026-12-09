@@ -267,7 +267,13 @@ const featured=[...STORIES.slice(0,8),...Array.from({length:10},(_,i)=>STORIES[8
 $("favorite").addEventListener("click",()=>{saved.favorites=isFavorite(current.id)?saved.favorites.filter(id=>id!==current.id):[...saved.favorites,current.id];save();updateFavorite();renderLibrary()});
 $("allStories").addEventListener("click",()=>{libraryFilter="all";libraryPage=0;renderLibrary()});$("favStories").addEventListener("click",()=>{libraryFilter="favorites";libraryPage=0;renderLibrary()});
 $("play").addEventListener("click",()=>speakText($("story").textContent));$("testVoice").addEventListener("click",()=>speakText("مرحبًا! هذا اختبار للصوت العربي في تطبيق حكاياتي.",false));$("voice").addEventListener("change",()=>stopSpeech());
-$("pause").addEventListener("click",()=>{if(!cloudAudio){setStatus("اضغط «اقرأ لي» لبدء القصة");return}if(cloudAudio.paused){cloudPaused=false;cloudAudio.play().then(()=>setStatus("استؤنفت القراءة")).catch(()=>setStatus("تعذر استئناف الصوت"))}else{cloudPaused=true;cloudAudio.pause();setStatus("القراءة متوقفة مؤقتًا")}});
+$("pause").addEventListener("click",async()=>{
+ if(!audioContext||!activeSources.length){setStatus("لا توجد قراءة نشطة لإيقافها مؤقتًا");return}
+ try{
+  if(audioContext.state==="running"){await audioContext.suspend();setStatus("القراءة متوقفة مؤقتًا")}
+  else if(audioContext.state==="suspended"){await audioContext.resume();setStatus("استؤنفت القراءة")}
+ }catch(error){setStatus("تعذر تغيير حالة القراءة")}
+});
 $("stop").addEventListener("click",stopSpeech);
 $("clearData").addEventListener("click",()=>{if(!confirm("هل تريد مسح الاسم والمفضلة المحفوظة على هذا الجهاز؟"))return;localStorage.removeItem(STORE);saved={name:"",hero:"أرنب صغير",ageGroup:"6-8",favorites:[],rate:"0.9",length:"normal",fontSize:20,bedtime:false,lastStory:"moon",readCount:0,readStories:[]};$("child").value="";$("hero").value=saved.hero;$("ageGroup").value=saved.ageGroup;$("rate").value=saved.rate;$("length").value=saved.length;renderReadingStats();renderStory(STORIES.find(s=>s.id===saved.lastStory)||STORIES[0]);setStatus("تم مسح البيانات")});
 $("exportFav").addEventListener("click",async()=>{const names=STORIES.filter(s=>isFavorite(s.id)).map(s=>s.title);try{await navigator.clipboard.writeText(names.join("\n")||"لا توجد قصص مفضلة");setStatus("نُسخت قائمة المفضلة")}catch(e){setStatus("تعذر النسخ")}});
