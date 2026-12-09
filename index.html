@@ -148,7 +148,7 @@ arc.action+". وعندما ظهر تحدٍ جديد، تذكروا أن يطلب
 plotRoutes[(arcIndex*7+placeIndex*3+heroIndex*5)%10].turn+". عندها تنفس NAME براحة، وابتسم HERO للصديق الذي ساعدهم.",
 plotRoutes[(arcIndex*7+placeIndex*3+heroIndex*5)%10].ending+". تبادلوا الشكر، ثم عاد NAME إلى البيت وهو يحكي لأسرته تفاصيل المغامرة.",
 "وفي طريق العودة، اتفقوا على لقاء جديد. تعلم NAME أن "+arc.lesson+"، وأن خطوة صغيرة مع صديق قد تصنع حكاية كبيرة."].join("\n\n")})}}}
-let saved={name:"",hero:"أرنب صغير",ageGroup:"6-8",favorites:[],rate:"0.9",length:"normal",fontSize:20,bedtime:false,lastStory:"moon",readCount:0,readStories:[]},current=STORIES[0],activeTopic="الصداقة",libraryFilter="all",libraryPage=0;
+let saved={name:"",hero:"أرنب صغير",ageGroup:"6-8",favorites:[],rate:"0.85",length:"normal",fontSize:20,bedtime:false,lastStory:"moon",readCount:0,readStories:[]},current=STORIES[0],activeTopic="الصداقة",libraryFilter="all",libraryPage=0;
 try{saved={...saved,...JSON.parse(localStorage.getItem(STORE)||"{}")};if(!Array.isArray(saved.favorites))saved.favorites=[];if(!Array.isArray(saved.readStories))saved.readStories=[];if(!Number.isFinite(saved.readCount))saved.readCount=0}catch(e){}
 $("child").value=saved.name||"";$("hero").value=saved.hero||"أرنب صغير";$("ageGroup").value=saved.ageGroup||"6-8";$("rate").value=saved.rate||"0.9";refreshVoices();if("speechSynthesis"in window)speechSynthesis.addEventListener("voiceschanged",refreshVoices);
 function save(){try{localStorage.setItem(STORE,JSON.stringify(saved));return true}catch(e){setStatus("تعذر الحفظ على هذا الجهاز");return false}}
@@ -204,8 +204,18 @@ async function playNabraStream(text,speed,run,context,resumePromise){
   if(run===speechRunId)setStatus("تعذر تشغيل الصوت: "+(error?.message||"خطأ غير معروف"));
  }
 }
+function prepareArabicSpeechText(value){
+ // Keep the written story unchanged; prepare a clean, paced version for the Arabic voice.
+ return value.normalize("NFC")
+  .replace(/[\\t ]+/g," ")
+  .replace(/ *\\n */g,"\\n")
+  .replace(/\\n{3,}/g,"\\n\\n")
+  .replace(/\\s*([،؛؟.!])\\s*/g,"$1 ")
+  .replace(/\\s*([:])\\s*/g,"$1 ")
+  .trim();
+}
 function speakText(value,announce=true){
- const text=value.trim();
+ const text=prepareArabicSpeechText(value);
  if(!text){setStatus("لا يوجد نص لقراءته");return}
  stopSpeech();
  const run=speechRunId;
@@ -245,7 +255,7 @@ $("rate").addEventListener("change",()=>{saved.rate=$("rate").value;save()});$("
 const featured=[...STORIES.slice(0,8),...Array.from({length:10},(_,i)=>STORIES[8+i*100])];$("cards").innerHTML=featured.map(cardMarkup).join("");bindCards($("cards"));
 $("favorite").addEventListener("click",()=>{saved.favorites=isFavorite(current.id)?saved.favorites.filter(id=>id!==current.id):[...saved.favorites,current.id];save();updateFavorite();renderLibrary()});
 $("allStories").addEventListener("click",()=>{libraryFilter="all";libraryPage=0;renderLibrary()});$("favStories").addEventListener("click",()=>{libraryFilter="favorites";libraryPage=0;renderLibrary()});
-$("play").addEventListener("click",()=>speakText($("story").textContent));$("testVoice").addEventListener("click",()=>speakText("مرحبًا! هذا اختبار للصوت العربي في تطبيق حكاياتي.",false));$("voice").addEventListener("change",()=>stopSpeech());
+$("play").addEventListener("click",()=>speakText($("story").textContent));$("testVoice").addEventListener("click",()=>speakText("مَرْحَبًا! هٰذَا اخْتِبَارٌ لِلصَّوْتِ الْعَرَبِيِّ فِي تَطْبِيقِ حِكَايَاتِي.",false));$("voice").addEventListener("change",()=>stopSpeech());
 $("pause").addEventListener("click",async()=>{
  if(!audioContext||audioContext.state==="closed"){setStatus("لا توجد قراءة نشطة لإيقافها مؤقتًا");return}
  try{
