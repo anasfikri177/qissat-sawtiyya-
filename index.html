@@ -177,7 +177,7 @@ async function loadNabra(){
  if(nabraLoadPromise)return nabraLoadPromise;
  nabraLoadPromise=(async()=>{
   setStatus("جارٍ تحميل محرك نبرة الصوتي لأول مرة…");
-  nabraEngine=await NabraTTS.load({dtype:"fp16",device:"auto",onProgress:({file,loaded,total})=>{
+  nabraEngine=await NabraTTS.load({dtype:"fp32",device:"wasm",onProgress:({file,loaded,total})=>{
    if(total>0)setStatus("تحميل محرك نبرة: "+Math.round(loaded/total*100)+"٪");
   }});
   setStatus("محرك نبرة جاهز — العربية الفصحى");
@@ -189,34 +189,10 @@ async function playNabraStream(text,speed,run,context,resumePromise){
  try{
   await resumePromise;
   if(run!==speechRunId)return;
-  setStatus("جارٍ توليد الصوت العربي…");
   activeChunks=[text];activeChunkIndex=0;setAudioProgress();
-  let nextStart=context.currentTime;
-  let pending=0,finishedGenerating=false,chunkCount=0;
-  let resolvePlayback;
-  const playbackDone=new Promise(resolve=>{resolvePlayback=resolve});
-  for await(const chunk of nabraEngine.stream(text,{speed})){
-   if(run!==speechRunId)return;
-   if(!chunk.audio||!chunk.audio.length)continue;
-   const sampleRate=chunk.sampleRate||nabraEngine.sampleRate||24000;
-   const buffer=context.createBuffer(1,chunk.audio.length,sampleRate);
-   buffer.copyToChannel(chunk.audio,0);
-   const source=context.createBufferSource();
-   source.buffer=buffer;source.connect(context.destination);
-   const startAt=Math.max(nextStart,context.currentTime+0.02);
-   nextStart=startAt+buffer.duration;
-   pending++;chunkCount++;activeSources.push(source);
-   source.onended=()=>{
-    pending--;
-    if(finishedGenerating&&pending===0)resolvePlayback();
-   };
-   source.start(startAt);
-   if(chunkCount===1)setStatus("تُقرأ القصة بصوت نبرة…");
-  }
-  finishedGenerating=true;
-  if(chunkCount===0){setStatus("لم يُنتج محرك نبرة أي بيانات صوتية. أعد المحاولة.");return}
-  if(pending===0)resolvePlayback();
-  await playbackDone;
+  setStatus("جارٍ توليد وتشغيل الصوت العربي…");
+  // Use the library's own playback queue rather than scheduling PCM chunks here.
+  await nabraEngine.speak(text,{speed,audioContext:context});
   if(run===speechRunId){
    activeChunkIndex=1;setAudioProgress();
    setStatus("اكتملت قراءة القصة 🌟");markStoryRead();activeSources=[];
