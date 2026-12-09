@@ -207,11 +207,11 @@ async function playNabraStream(text,speed,run,context,resumePromise){
 function prepareArabicSpeechText(value){
  // Keep the written story unchanged; prepare a clean, paced version for the Arabic voice.
  return value.normalize("NFC")
-  .replace(/[\\t ]+/g," ")
-  .replace(/ *\\n */g,"\\n")
-  .replace(/\\n{3,}/g,"\\n\\n")
-  .replace(/\\s*([،؛؟.!])\\s*/g,"$1 ")
-  .replace(/\\s*([:])\\s*/g,"$1 ")
+  .replace(/[\t ]+/g," ")
+  .replace(/ *\n */g,"\n")
+  .replace(/\n{3,}/g,"\n\n")
+  .replace(/\s*([،؛؟.!])\s*/g,"$1 ")
+  .replace(/\s*([:])\s*/g,"$1 ")
   .trim();
 }
 function speakText(value,announce=true){
